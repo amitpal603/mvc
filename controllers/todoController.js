@@ -46,4 +46,29 @@ const getTodo = async(req,res) => {
     }
 }
 
-module.exports = {createTodo,getTodo}
+const getTodoAll = async(req,res) => {
+    
+    try {
+        const GetTodo = await Todo.find()
+
+        if(!GetTodo || GetTodo.length === 0){
+            res.json({
+                message: "there is not Todo.."
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            data: GetTodo
+        })
+    } catch (error) {
+        console.log(error.message);
+        
+         res.status(500).json({
+            success:false,
+            message: "Internal server Error"
+        })
+    }
+}
+
+module.exports = {createTodo,getTodo,getTodoAll}
