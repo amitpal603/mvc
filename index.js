@@ -8,6 +8,7 @@ connectDB()
 
 app.use(express.json())
 app.use('/api/v1',TodoRouter)
+app.use('/sign',TodoRouter)
 
 
 const PORT = process.env.PORT
