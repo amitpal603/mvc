@@ -4,7 +4,7 @@ const router = express.Router()
 const getTodo1 = require('../controllers/getTodo')
 const updateTodo = require('../controllers/updateTodo')
 const deleteTodo = require('../controllers/deleteTodo')
-const SignUpUser = require('../controllers/UserControllers')
+const {SignUpUser,loginUser} = require('../controllers/UserControllers')
 
 
 router.post('/todo',createTodo)
@@ -14,5 +14,6 @@ router.get('/get',getTodo1)
 router.put('/update/:id',updateTodo)
 router.delete('/delete/:id',deleteTodo)
 router.post('/user',SignUpUser)
+router.post('/login',loginUser)
 
 module.exports = router
